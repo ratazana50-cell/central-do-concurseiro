@@ -24,7 +24,17 @@ form{display:grid;gap:10px;max-width:560px}label{font-size:13px;color:var(--mute
 
 
 .map-viewer{position:fixed;inset:0;z-index:60;background:#020817d9;display:none;place-items:center;padding:18px}.map-viewer.open{display:grid}.map-viewer-panel{width:min(100%,1000px);max-height:92vh;overflow:auto;background:#101b2d;border:1px solid #31445f;border-radius:18px;padding:22px;box-shadow:0 25px 90px #0009}.map-viewer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:1px solid #2b3b52;padding-bottom:14px}.map-viewer-head h2{margin:4px 0 0}.map-viewer-close{width:38px;height:38px;border:1px solid #354863;border-radius:50%;background:#1c2a40;color:#fff;font-size:25px;line-height:1}.map-viewer-hint{font-size:13px;color:#9eacc1;margin:14px 0}.map-tree{padding:4px 0 15px}.map-tree ul{list-style:none;margin:8px 0 8px 15px;padding:0 0 0 18px;border-left:1px solid #3a5374}.map-tree li{margin:7px 0}.map-tree summary,.map-tree .map-leaf>span{display:block;cursor:pointer;background:#17263c;border:1px solid #2e4563;border-radius:10px;padding:9px 12px;color:#edf3fc;font-weight:600;line-height:1.45}.map-tree summary::marker{color:#75a7ff}.map-tree .map-leaf>span{font-weight:450;background:#111e31}.map-tree .map-note{color:#b7c7dd;font-size:12px;margin:6px 10px 8px;white-space:pre-wrap}.map-tree details[open]>summary{border-color:#75a7ff;background:#1b3150}.map-root{padding:12px 14px;margin-bottom:10px;border-radius:12px;background:#254a7c;color:white;font-size:17px;font-weight:800}.map-error{color:#ffd0d0;background:#4d2028;padding:12px;border-radius:10px}@media(max-width:600px){.map-viewer{padding:8px}.map-viewer-panel{padding:15px;max-height:95vh}.map-tree ul{margin-left:8px;padding-left:12px}}
-.summary-open{display:inline-flex;align-items:center;justify-content:center;margin:8px 0 4px;padding:9px 14px;border:1px solid #315d91;border-radius:8px;background:#214c7d;color:#fff;font:600 13px inherit;cursor:pointer}.summary-open:hover{background:#2b6099}#summaryGrid details{margin-top:4px}#summaryGrid details[open]{padding-top:4px}</style>
+.summary-open{display:inline-flex;align-items:center;justify-content:center;margin:8px 0 4px;padding:9px 14px;border:1px solid #315d91;border-radius:8px;background:#214c7d;color:#fff;font:600 13px inherit;cursor:pointer}.summary-open:hover{background:#2b6099}#summaryGrid details{margin-top:4px}#summaryGrid details[open]{padding-top:4px}
+/* Ajustes de contraste e alinhamento do banco de questões */
+#qbProgress{display:inline-flex;align-items:center;justify-content:center;min-height:34px;height:auto;width:auto;max-width:100%;padding:7px 12px;line-height:1.35;white-space:nowrap;flex:0 0 auto}
+#qbDisciplines button.card,#qbTopicList button.card{width:100%;min-width:0;text-align:center;color:var(--text);font:inherit;}
+#qbDisciplines button.card h3,#qbTopicList button.card h3{color:var(--text);margin:8px 0 3px}
+#qbDisciplines button.card p,#qbTopicList button.card p{color:var(--muted)}
+#qbDisciplines button.card:hover,#qbTopicList button.card:not(:disabled):hover{border-color:var(--accent);background:#1a2b45}
+#qbTopicList button.card:disabled{opacity:1;color:#9eacc1;background:#121d30;border-color:#26364e;cursor:not-allowed}
+#qbTopicList button.card:disabled h3{color:#8795aa}
+#qbTopicList button.card:focus-visible,#qbDisciplines button.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
 </head>
 <body>
 
