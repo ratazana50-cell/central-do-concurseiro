@@ -72,8 +72,8 @@ form{display:grid;gap:10px;max-width:560px}label{font-size:13px;color:var(--mute
 </section>
 <section class="page" id="disciplinas"><div class="toolbar"><input id="subjectSearch" placeholder="Buscar disciplina ou assunto..."/></div><div class="subjects" id="subjectList"></div></section>
 <section class="page" id="mapas">
-<div class="toolbar"><input id="mapSearch" placeholder="Buscar mapa mental ou assunto..."/><span class="muted" style="align-self:center">59 mapas disponíveis · visualização interativa</span></div>
-<p class="note">Selecione um arquivo para baixar e abrir no XMind. Os mapas estão separados por disciplina.</p>
+<div class="toolbar"><input id="mapSearch" placeholder="Buscar mapa mental ou assunto..."/><span class="muted" style="align-self:center">83 mapas disponíveis · visualização interativa</span></div>
+<p class="note">Selecione “Visualizar mapa” para abrir o conteúdo interativo. Os mapas estão separados por disciplina.</p>
 <div class="section"><h2>Direito Administrativo <span class="muted">(14)</span></h2><div class="list">
 <article class="rowitem mapitem" data-search="direito administrativo 0.1 estado,governo e adm pública"><div><b>0.1 ESTADO,GOVERNO E ADM PÚBLICA</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="0.1 ESTADO,GOVERNO E ADM PÚBLICA.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
 <article class="rowitem mapitem" data-search="direito administrativo 1- desconcentração x descentralização (1)"><div><b>1- DESCONCENTRAÇÃO x DESCENTRALIZAÇÃO (1)</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="1- DESCONCENTRAÇÃO x DESCENTRALIZAÇÃO (1).xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
@@ -230,6 +230,50 @@ async function loadMapData(){
   return original.concat(additional);
 }
 const mapsReady = loadMapData();
+mapsReady.then(allMaps => {
+  const section = document.getElementById("mapas");
+  const known = new Set([...section.querySelectorAll("a[data-map-file]")].map(a => a.dataset.mapFile));
+  const extras = allMaps.filter(item => !known.has(item.file));
+  const groups = new Map();
+  extras.forEach(item => {
+    const discipline = item.discipline || "Outros";
+    if (!groups.has(discipline)) groups.set(discipline, []);
+    groups.get(discipline).push(item);
+  });
+  for (const [discipline, items] of groups) {
+    const block = document.createElement("div");
+    block.className = "section";
+    const heading = document.createElement("h2");
+    heading.textContent = discipline + " ";
+    const count = document.createElement("span");
+    count.className = "muted";
+    count.textContent = "(" + items.length + " novos)";
+    heading.appendChild(count);
+    const list = document.createElement("div");
+    list.className = "list";
+    items.forEach(item => {
+      const article = document.createElement("article");
+      article.className = "rowitem mapitem";
+      article.dataset.search = (discipline + " " + item.file).toLowerCase();
+      const info = document.createElement("div");
+      const name = document.createElement("b");
+      name.textContent = item.file.replace(/\\.xmind$/i, "");
+      const small = document.createElement("small");
+      small.textContent = discipline + " · Mapa mental interativo";
+      info.append(name, small);
+      const link = document.createElement("a");
+      link.className = "primary";
+      link.href = "#map-viewer";
+      link.dataset.mapFile = item.file;
+      link.textContent = "Visualizar mapa ↗";
+      link.addEventListener("click", event => { event.preventDefault(); openMindMap(item.file); });
+      article.append(info, link);
+      list.appendChild(article);
+    });
+    block.append(heading, list);
+    section.appendChild(block);
+  }
+}).catch(err => console.error("Falha ao carregar mapas adicionais:", err));
 const mapViewer = document.getElementById("mapViewer");
 const mapTree = document.getElementById("mapTree");
 function renderMapNode(node, depth=0){
