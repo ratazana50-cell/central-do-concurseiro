@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Central do Concurseiro</title>
 <style>
 :root{--bg:#0b1220;--panel:#121d30;--panel2:#19263b;--text:#edf3fc;--muted:#9eacc1;--line:#26364e;--accent:#75a7ff;--green:#6dd6aa}
@@ -14,82 +15,153 @@ main{padding:30px;max-width:1400px;width:100%;margin:auto}.top{display:flex;just
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.card h3{margin:8px 0 3px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}.icon{font-size:23px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 28px}.stat strong{font-size:25px;display:block}.stat span{font-size:12px;color:var(--muted)}
 .section{margin-top:28px}.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.subject{display:flex;align-items:center;justify-content:space-between;gap:12px}.subject b{display:block}.subject small{color:var(--muted)}.pill{font-size:11px;border:1px solid #315b50;color:var(--green);padding:4px 8px;border-radius:20px;white-space:nowrap}
 .quick{display:flex;align-items:center;justify-content:space-between;gap:12px}.quick a,.primary{background:#254a7c;color:white;text-decoration:none;border:0;padding:9px 13px;border-radius:9px;font-weight:650;font-size:13px}.quick a:hover,.primary:hover{background:#3264a4}
-.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.toolbar input,.toolbar select,.field{background:#0d1727;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:9px}.toolbar input{min-width:230px}.list{display:grid;gap:10px}.rowitem{background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}.rowitem small{display:block;color:var(--muted)}.empty{color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:12px}
+.page{display:none}.page.active{display:block}.mapitem[hidden]{display:none}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.toolbar input,.toolbar select,.field{background:#0d1727;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:9px}.toolbar input{min-width:230px}.list{display:grid;gap:10px}.rowitem{background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}.rowitem small{display:block;color:var(--muted)}.empty{color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:12px}
 form{display:grid;gap:10px;max-width:560px}label{font-size:13px;color:var(--muted)}.field{width:100%}.note{font-size:12px;color:var(--muted);margin-top:15px}
 @media(max-width:900px){.shell{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:14px}nav{display:flex;overflow:auto}nav button{white-space:nowrap}main{padding:20px}.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.grid,.subjects{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}h1{font-size:25px}.quick{align-items:flex-start;flex-direction:column}}
 
 
 
+
+.map-viewer{position:fixed;inset:0;z-index:60;background:#020817d9;display:none;place-items:center;padding:18px}.map-viewer.open{display:grid}.map-viewer-panel{width:min(100%,1000px);max-height:92vh;overflow:auto;background:#101b2d;border:1px solid #31445f;border-radius:18px;padding:22px;box-shadow:0 25px 90px #0009}.map-viewer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:1px solid #2b3b52;padding-bottom:14px}.map-viewer-head h2{margin:4px 0 0}.map-viewer-close{width:38px;height:38px;border:1px solid #354863;border-radius:50%;background:#1c2a40;color:#fff;font-size:25px;line-height:1}.map-viewer-hint{font-size:13px;color:#9eacc1;margin:14px 0}.map-tree{padding:4px 0 15px}.map-tree ul{list-style:none;margin:8px 0 8px 15px;padding:0 0 0 18px;border-left:1px solid #3a5374}.map-tree li{margin:7px 0}.map-tree summary,.map-tree .map-leaf>span{display:block;cursor:pointer;background:#17263c;border:1px solid #2e4563;border-radius:10px;padding:9px 12px;color:#edf3fc;font-weight:600;line-height:1.45}.map-tree summary::marker{color:#75a7ff}.map-tree .map-leaf>span{font-weight:450;background:#111e31}.map-tree .map-note{color:#b7c7dd;font-size:12px;margin:6px 10px 8px;white-space:pre-wrap}.map-tree details[open]>summary{border-color:#75a7ff;background:#1b3150}.map-root{padding:12px 14px;margin-bottom:10px;border-radius:12px;background:#254a7c;color:white;font-size:17px;font-weight:800}.map-error{color:#ffd0d0;background:#4d2028;padding:12px;border-radius:10px}@media(max-width:600px){.map-viewer{padding:8px}.map-viewer-panel{padding:15px;max-height:95vh}.map-tree ul{margin-left:8px;padding-left:12px}}
 </style>
 </head>
 <body>
 
 <div class="shell">
 <aside>
-  <div class="brand">📚 CENTRAL DO<br>CONCURSEIRO</div>
-  <p class="tag">Seu espaço de preparação</p>
-  <nav id="nav">
-    <button class="active" data-page="inicio">⌂ Visão geral</button>
-    <button data-page="disciplinas">▤ Disciplinas</button>
-    <button data-page="videoaulas">▶ Videoaulas</button>
-    <button data-page="questoes">✓ Questões</button>
-    <button data-page="resumos">▧ Resumos</button>
-    <button data-page="erros">✎ Caderno de erros</button>
-    <button data-page="cronograma">▦ Cronograma</button>
-    <button data-page="desempenho">▥ Desempenho</button>
-  </nav>
-  <p class="note">Protótipo inicial · versão 0.1</p>
+<div class="brand">📚 CENTRAL DO<br/>CONCURSEIRO</div>
+<p class="tag">Seu espaço de preparação</p>
+<nav id="nav">
+<button class="active" data-page="inicio">⌂ Visão geral</button>
+<button data-page="disciplinas">▤ Disciplinas</button>
+<button data-page="mapas">🧠 Mapas mentais</button>
+<button data-page="videoaulas">▶ Videoaulas</button>
+<button data-page="questoes">✓ Questões</button>
+<button data-page="resumos">▧ Resumos</button>
+<button data-page="erros">✎ Caderno de erros</button>
+<button data-page="cronograma">▦ Cronograma</button>
+<button data-page="desempenho">▥ Desempenho</button>
+</nav>
+<p class="note">Protótipo inicial · versão 0.1</p>
 </aside>
 <main>
 <header class="top"><div><div class="eyebrow">Área de estudos</div><h1 id="pageTitle">Visão geral</h1><div class="muted">Organize seus materiais e acompanhe sua preparação.</div></div><div style="display:flex;align-items:center;gap:8px"><div class="profile">PCPE · CEBRASPE</div></div></header>
-
 <section class="page active" id="inicio">
-  <div class="grid">
-    <article class="card"><div class="icon">🧠</div><h3>Mapas mentais</h3><p>Materiais separados por disciplina e assunto.</p></article>
-    <article class="card"><div class="icon">▶️</div><h3>Videoaulas</h3><p>Cadastre links e acompanhe aulas assistidas.</p></article>
-    <article class="card"><div class="icon">✓</div><h3>Questões</h3><p>Acesso rápido ao banco de questões.</p></article>
-    <article class="card"><div class="icon">📄</div><h3>Resumos</h3><p>Revisões rápidas e materiais de apoio.</p></article>
-    <article class="card"><div class="icon">✍️</div><h3>Caderno de erros</h3><p>Registre pontos que precisam de reforço.</p></article>
-    <article class="card"><div class="icon">📊</div><h3>Desempenho</h3><p>Área preparada para acompanhar sua evolução.</p></article>
-  </div>
-  <div class="stats">
-    <article class="card stat"><strong>4</strong><span>Disciplinas cadastradas</span></article>
-    <article class="card stat"><strong>62</strong><span>Mapas/arquivos recebidos até agora</span></article>
-    <article class="card stat"><strong>0</strong><span>Videoaulas cadastradas</span></article>
-    <article class="card stat"><strong>—</strong><span>Desempenho registrado</span></article>
-  </div>
-  <div class="section"><h2>Acessos rápidos</h2><div class="grid">
-    <article class="card quick"><div><div class="icon">📝</div><h3>Tec Concursos</h3><p>Banco de questões</p></div><a href="https://www.tecconcursos.com.br/" target="_blank" rel="noopener">Abrir ↗</a></article>
-    <article class="card quick"><div><div class="icon">▶️</div><h3>YouTube</h3><p>Videoaulas e revisões</p></div><a href="https://www.youtube.com/" target="_blank" rel="noopener">Abrir ↗</a></article>
-    <article class="card quick"><div><div class="icon">✦</div><h3>ChatGPT</h3><p>Assistente de estudos</p></div><a href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ↗</a></article>
-  </div></div>
-  <div class="section"><h2>Disciplinas</h2><div class="subjects" id="homeSubjects"></div></div>
+<div class="grid">
+<article class="card" onclick="openPage('mapas')" role="button" tabindex="0"><div class="icon">🧠</div><h3>Mapas mentais</h3><p>59 arquivos XMind organizados por disciplina.</p></article>
+<article class="card"><div class="icon">▶️</div><h3>Videoaulas</h3><p>Cadastre links e acompanhe aulas assistidas.</p></article>
+<article class="card"><div class="icon">✓</div><h3>Questões</h3><p>Acesso rápido ao banco de questões.</p></article>
+<article class="card"><div class="icon">📄</div><h3>Resumos</h3><p>Revisões rápidas e materiais de apoio.</p></article>
+<article class="card"><div class="icon">✍️</div><h3>Caderno de erros</h3><p>Registre pontos que precisam de reforço.</p></article>
+<article class="card"><div class="icon">📊</div><h3>Desempenho</h3><p>Área preparada para acompanhar sua evolução.</p></article>
+</div>
+<div class="stats">
+<article class="card stat"><strong>4</strong><span>Disciplinas cadastradas</span></article>
+<article class="card stat"><strong>59</strong><span>Mapas mentais disponíveis</span></article>
+<article class="card stat"><strong>0</strong><span>Videoaulas cadastradas</span></article>
+<article class="card stat"><strong>—</strong><span>Desempenho registrado</span></article>
+</div>
+<div class="section"><h2>Acessos rápidos</h2><div class="grid">
+<article class="card quick"><div><div class="icon">📝</div><h3>Tec Concursos</h3><p>Banco de questões</p></div><a href="https://www.tecconcursos.com.br/" rel="noopener" target="_blank">Abrir ↗</a></article>
+<article class="card quick"><div><div class="icon">▶️</div><h3>YouTube</h3><p>Videoaulas e revisões</p></div><a href="https://www.youtube.com/" rel="noopener" target="_blank">Abrir ↗</a></article>
+<article class="card quick"><div><div class="icon">✦</div><h3>ChatGPT</h3><p>Assistente de estudos</p></div><a href="https://chatgpt.com/" rel="noopener" target="_blank">Abrir ↗</a></article>
+</div></div>
+<div class="section"><h2>Disciplinas</h2><div class="subjects" id="homeSubjects"></div></div>
 </section>
-
-<section class="page" id="disciplinas"><div class="toolbar"><input id="subjectSearch" placeholder="Buscar disciplina ou assunto..."></div><div class="subjects" id="subjectList"></div></section>
-
+<section class="page" id="disciplinas"><div class="toolbar"><input id="subjectSearch" placeholder="Buscar disciplina ou assunto..."/></div><div class="subjects" id="subjectList"></div></section>
+<section class="page" id="mapas">
+<div class="toolbar"><input id="mapSearch" placeholder="Buscar mapa mental ou assunto..."/><span class="muted" style="align-self:center">59 mapas disponíveis · visualização interativa</span></div>
+<p class="note">Selecione um arquivo para baixar e abrir no XMind. Os mapas estão separados por disciplina.</p>
+<div class="section"><h2>Direito Administrativo <span class="muted">(14)</span></h2><div class="list">
+<article class="rowitem mapitem" data-search="direito administrativo 0.1 estado,governo e adm pública"><div><b>0.1 ESTADO,GOVERNO E ADM PÚBLICA</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="0.1 ESTADO,GOVERNO E ADM PÚBLICA.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito administrativo 1- desconcentração x descentralização (1)"><div><b>1- DESCONCENTRAÇÃO x DESCENTRALIZAÇÃO (1)</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="1- DESCONCENTRAÇÃO x DESCENTRALIZAÇÃO (1).xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito administrativo 1- desconcentração x descentralização"><div><b>1- DESCONCENTRAÇÃO x DESCENTRALIZAÇÃO</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="1- DESCONCENTRAÇÃO x DESCENTRALIZAÇÃO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito administrativo 2- entidades da adm. indireta"><div><b>2- ENTIDADES DA ADM. INDIRETA</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="2- ENTIDADES DA ADM. INDIRETA.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito administrativo 3- ato administrativo"><div><b>3- ATO ADMINISTRATIVO</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="3- ATO ADMINISTRATIVO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito administrativo 4- poderes da administração"><div><b>4- PODERES DA ADMINISTRAÇÃO</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="4- PODERES DA ADMINISTRAÇÃO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito administrativo 5- responsabilidade civil do estado"><div><b>5- RESPONSABILIDADE CIVIL DO ESTADO</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="5- RESPONSABILIDADE CIVIL DO ESTADO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito administrativo 6- agentes públicos"><div><b>6- AGENTES PÚBLICOS</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="6- AGENTES PÚBLICOS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito administrativo 7- controle da administração"><div><b>7- CONTROLE DA ADMINISTRAÇÃO</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="7- CONTROLE DA ADMINISTRAÇÃO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito administrativo 8- improbidade adm lei 8.429"><div><b>8- IMPROBIDADE ADM LEI 8.429</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="8- IMPROBIDADE ADM LEI 8.429.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito administrativo 9- lei de improbidade administrativa"><div><b>9- LEI DE IMPROBIDADE ADMINISTRATIVA</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="9- LEI DE IMPROBIDADE ADMINISTRATIVA.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito administrativo atos administrativos esp."><div><b>ATOS ADMINISTRATIVOS ESP.</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="ATOS ADMINISTRATIVOS ESP..xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito administrativo improbidade administrativa"><div><b>IMPROBIDADE ADMINISTRATIVA</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="IMPROBIDADE ADMINISTRATIVA.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito administrativo órgãos públicos"><div><b>ÓRGÃOS PÚBLICOS</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="ÓRGÃOS PÚBLICOS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+</div></div>
+<div class="section"><h2>Direito Constitucional <span class="muted">(19)</span></h2><div class="list">
+<article class="rowitem mapitem" data-search="direito constitucional 1- teoria da constituição"><div><b>1- TEORIA DA CONSTITUIÇÃO</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="1- TEORIA DA CONSTITUIÇÃO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 10- repartição de competências"><div><b>10- REPARTIÇÃO DE COMPETÊNCIAS</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="10- REPARTIÇÃO DE COMPETÊNCIAS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 11- defesa do estado e das instituições democráticas"><div><b>11- DEFESA DO ESTADO E DAS INSTITUIÇÕES DEMOCRÁTICAS</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="11- DEFESA DO ESTADO E DAS INSTITUIÇÕES DEMOCRÁTICAS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 12- poder executivo"><div><b>12- PODER EXECUTIVO</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="12- PODER EXECUTIVO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 13- poder legislativo"><div><b>13- PODER LEGISLATIVO</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="13- PODER LEGISLATIVO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 14- poder judiciário"><div><b>14- PODER JUDICIÁRIO</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="14- PODER JUDICIÁRIO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 15- funções essenciais à justiça"><div><b>15- FUNÇÕES ESSENCIAIS À JUSTIÇA</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="15- FUNÇÕES ESSENCIAIS À JUSTIÇA.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 16- conselho nacional de justiça (c.n.j)"><div><b>16- CONSELHO NACIONAL DE JUSTIÇA (C.N.J)</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="16- CONSELHO NACIONAL DE JUSTIÇA (C.N.J).xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 17- conselho nacional do ministério público (c.n.m.p)"><div><b>17- CONSELHO NACIONAL DO MINISTÉRIO PÚBLICO (C.N.M.P)</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="17- CONSELHO NACIONAL DO MINISTÉRIO PÚBLICO (C.N.M.P).xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 18- crimes cometidos por chefes do executivo"><div><b>18- CRIMES COMETIDOS POR CHEFES DO EXECUTIVO</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="18- CRIMES COMETIDOS POR CHEFES DO EXECUTIVO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 3- aplicabilidade de normas constitucionais"><div><b>3- APLICABILIDADE DE NORMAS CONSTITUCIONAIS</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="3- APLICABILIDADE DE NORMAS CONSTITUCIONAIS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 5- remédios constitucionais"><div><b>5- REMÉDIOS CONSTITUCIONAIS</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="5- REMÉDIOS CONSTITUCIONAIS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 6- direitos sociais"><div><b>6- DIREITOS SOCIAIS</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="6- DIREITOS SOCIAIS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 7- direitos de nacionalidade"><div><b>7- DIREITOS DE NACIONALIDADE</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="7- DIREITOS DE NACIONALIDADE.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 8- direitos políticos"><div><b>8- DIREITOS POLÍTICOS</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="8- DIREITOS POLÍTICOS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional 9- organização do estado"><div><b>9- ORGANIZAÇÃO DO ESTADO</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="9- ORGANIZAÇÃO DO ESTADO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional normas de constitucionalidade"><div><b>NORMAS DE CONSTITUCIONALIDADE</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="NORMAS DE CONSTITUCIONALIDADE.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional processo legislativo"><div><b>PROCESSO LEGISLATIVO</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="PROCESSO LEGISLATIVO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito constitucional rémedios constitucionais"><div><b>RÉMEDIOS CONSTITUCIONAIS</b><small>Direito Constitucional · Arquivo XMind</small></div><a class="primary" data-map-file="RÉMEDIOS CONSTITUCIONAIS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+</div></div>
+<div class="section"><h2>Direito Penal <span class="muted">(19)</span></h2><div class="list">
+<article class="rowitem mapitem" data-search="direito penal 1- aplicação da lei penal"><div><b>1- APLICAÇÃO DA LEI PENAL</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="1- APLICAÇÃO DA LEI PENAL.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 1- crimes contra a pessoa"><div><b>1- CRIMES CONTRA A PESSOA</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="1- CRIMES CONTRA A PESSOA.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 19- controle de constitucionalidade"><div><b>19- CONTROLE DE CONSTITUCIONALIDADE</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="19- CONTROLE DE CONSTITUCIONALIDADE.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 2- classificação das constituições"><div><b>2- CLASSIFICAÇÃO DAS CONSTITUIÇÕES</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="2- CLASSIFICAÇÃO DAS CONSTITUIÇÕES.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 2- crimes contra o patrimônio"><div><b>2- CRIMES CONTRA O PATRIMÔNIO</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="2- CRIMES CONTRA O PATRIMÔNIO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 2.1- tipicidade"><div><b>2.1- TIPICIDADE</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="2.1- TIPICIDADE.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 2.2- ilicitude"><div><b>2.2- ILICITUDE</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="2.2- ILICITUDE.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 2.3- culpabilidade"><div><b>2.3- CULPABILIDADE</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="2.3- CULPABILIDADE.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 3- crimes contra a dignidade sexual"><div><b>3- CRIMES CONTRA A DIGNIDADE SEXUAL</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="3- CRIMES CONTRA A DIGNIDADE SEXUAL.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 3- do erro"><div><b>3- DO ERRO</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="3- DO ERRO.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 4- concurso de pessoas"><div><b>4- CONCURSO DE PESSOAS</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="4- CONCURSO DE PESSOAS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 4- princípios fundamentais"><div><b>4- PRINCÍPIOS FUNDAMENTAIS</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="4- PRINCÍPIOS FUNDAMENTAIS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 5- concurso de crimes"><div><b>5- CONCURSO DE CRIMES</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="5- CONCURSO DE CRIMES.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 5.1-concurso de crimes"><div><b>5.1-CONCURSO DE CRIMES</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="5.1-CONCURSO DE CRIMES.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 6- crimes contra a administração da justiça"><div><b>6- CRIMES CONTRA A ADMINISTRAÇÃO DA JUSTIÇA</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="6- CRIMES CONTRA A ADMINISTRAÇÃO DA JUSTIÇA.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 6- desistência voluntária e arrependimentos"><div><b>6- DESISTÊNCIA VOLUNTÁRIA E ARREPENDIMENTOS</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="6- DESISTÊNCIA VOLUNTÁRIA E ARREPENDIMENTOS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 7- crimes contra a fé pública"><div><b>7- CRIMES CONTRA A FÉ PÚBLICA</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="7- CRIMES CONTRA A FÉ PÚBLICA.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 8- crimes contra a adm. pública-praticados por particular"><div><b>8- CRIMES CONTRA A ADM. PÚBLICA-PRATICADOS POR PARTICULAR</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="8- CRIMES CONTRA A ADM. PÚBLICA-PRATICADOS POR PARTICULAR.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito penal 9- crimes contra a adm pública"><div><b>9- CRIMES CONTRA A ADM PÚBLICA</b><small>Direito Penal · Arquivo XMind</small></div><a class="primary" data-map-file="9- CRIMES CONTRA A ADM PÚBLICA.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+</div></div>
+<div class="section"><h2>Direito Processual Penal <span class="muted">(7)</span></h2><div class="list">
+<article class="rowitem mapitem" data-search="direito processual penal 1- princípios processuais penais"><div><b>1- PRINCÍPIOS PROCESSUAIS PENAIS</b><small>Direito Processual Penal · Arquivo XMind</small></div><a class="primary" data-map-file="1- PRINCÍPIOS PROCESSUAIS PENAIS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito processual penal 1.1- sistemas processuais penais"><div><b>1.1- SISTEMAS PROCESSUAIS PENAIS</b><small>Direito Processual Penal · Arquivo XMind</small></div><a class="primary" data-map-file="1.1- SISTEMAS PROCESSUAIS PENAIS.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito processual penal 1.2- aplicação da lei processual penal"><div><b>1.2- APLICAÇÃO DA LEI PROCESSUAL PENAL</b><small>Direito Processual Penal · Arquivo XMind</small></div><a class="primary" data-map-file="1.2- APLICAÇÃO DA LEI PROCESSUAL PENAL.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito processual penal 2- inquérito policial"><div><b>2- INQUÉRITO POLICIAL</b><small>Direito Processual Penal · Arquivo XMind</small></div><a class="primary" data-map-file="2- INQUÉRITO POLICIAL.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito processual penal 3- ação penal"><div><b>3- AÇÃO PENAL</b><small>Direito Processual Penal · Arquivo XMind</small></div><a class="primary" data-map-file="3- AÇÃO PENAL.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito processual penal 5- provas-teoria geral"><div><b>5- PROVAS-TEORIA GERAL</b><small>Direito Processual Penal · Arquivo XMind</small></div><a class="primary" data-map-file="5- PROVAS-TEORIA GERAL.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+<article class="rowitem mapitem" data-search="direito processual penal 6- provas- em espécie"><div><b>6- PROVAS- EM ESPÉCIE</b><small>Direito Processual Penal · Arquivo XMind</small></div><a class="primary" data-map-file="6- PROVAS- EM ESPÉCIE.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
+</div></div>
+</section>
 <section class="page" id="videoaulas">
-  <div class="card" style="margin-bottom:16px"><h2>Adicionar videoaula</h2><form id="videoForm">
-    <div><label for="videoTitle">Título da aula</label><input class="field" id="videoTitle" required placeholder="Ex.: Poder Legislativo — aula 01"></div>
-    <div><label for="videoSubject">Disciplina</label><select class="field" id="videoSubject"></select></div>
-    <div><label for="videoTopic">Assunto</label><input class="field" id="videoTopic" placeholder="Ex.: Processo legislativo"></div>
-    <div><label for="videoUrl">Link do YouTube</label><input class="field" id="videoUrl" type="url" required placeholder="https://www.youtube.com/watch?v=..."></div>
-    <button class="primary" type="submit">Salvar videoaula neste navegador</button>
-  </form><p class="note">Nesta versão inicial, os vídeos ficam salvos neste navegador. A sincronização entre aparelhos será adicionada na etapa de banco de dados e login.</p></div>
-  <h2>Minha biblioteca</h2><div class="list" id="videoList"><div class="empty">Nenhuma videoaula cadastrada ainda. Adicione o primeiro link acima.</div></div>
+<div class="card" style="margin-bottom:16px"><h2>Adicionar videoaula</h2><form id="videoForm">
+<div><label for="videoTitle">Título da aula</label><input class="field" id="videoTitle" placeholder="Ex.: Poder Legislativo — aula 01" required=""/></div>
+<div><label for="videoSubject">Disciplina</label><select class="field" id="videoSubject"></select></div>
+<div><label for="videoTopic">Assunto</label><input class="field" id="videoTopic" placeholder="Ex.: Processo legislativo"/></div>
+<div><label for="videoUrl">Link do YouTube</label><input class="field" id="videoUrl" placeholder="https://www.youtube.com/watch?v=..." required="" type="url"/></div>
+<button class="primary" type="submit">Salvar videoaula neste navegador</button>
+</form><p class="note">Nesta versão inicial, os vídeos ficam salvos neste navegador. A sincronização entre aparelhos será adicionada na etapa de banco de dados e login.</p></div>
+<h2>Minha biblioteca</h2><div class="list" id="videoList"><div class="empty">Nenhuma videoaula cadastrada ainda. Adicione o primeiro link acima.</div></div>
 </section>
-
 <section class="page" id="questoes"><div class="grid">
-  <article class="card quick"><div><h3>Tec Concursos</h3><p>Abra o banco de questões para treinar.</p></div><a href="https://www.tecconcursos.com.br/" target="_blank" rel="noopener">Acessar ↗</a></article>
-  <article class="card quick"><div><h3>Assistente IA</h3><p>Peça explicações e questões comentadas.</p></div><a href="https://chatgpt.com/" target="_blank" rel="noopener">Acessar ↗</a></article>
+<article class="card quick"><div><h3>Tec Concursos</h3><p>Abra o banco de questões para treinar.</p></div><a href="https://www.tecconcursos.com.br/" rel="noopener" target="_blank">Acessar ↗</a></article>
+<article class="card quick"><div><h3>Assistente IA</h3><p>Peça explicações e questões comentadas.</p></div><a href="https://chatgpt.com/" rel="noopener" target="_blank">Acessar ↗</a></article>
 </div><p class="note">A integração com questões e correção automática será desenvolvida em uma próxima etapa.</p></section>
 <section class="page" id="resumos"><div class="empty">Área preparada para receber seus resumos. Quando você enviar os arquivos, vamos organizá-los por disciplina e assunto.</div></section>
 <section class="page" id="erros"><div class="empty">Seu caderno de erros será montado aqui, com assunto, questão, motivo do erro e data de revisão.</div></section>
 <section class="page" id="cronograma"><div class="empty">Área reservada para seu cronograma. Vamos preencher quando você enviar sua rotina de estudos.</div></section>
 <section class="page" id="desempenho"><div class="empty">Os indicadores de desempenho serão habilitados quando começarmos a registrar questões, acertos e revisões.</div></section>
 </main></div>
-<script>
+
+<script src="./maps-data.js"></script><script>
 const subjects=[
 ["Direito Administrativo",17,["Estado, Governo e Administração Pública","Desconcentração e Descentralização","Entidades da Administração Indireta","Atos Administrativos","Poderes da Administração","Responsabilidade Civil do Estado","Agentes Públicos","Controle da Administração","Improbidade Administrativa","Órgãos Públicos","Delegação do Poder de Polícia","Estatuto dos Policiais Militares da Bahia"]],
 ["Direito Constitucional",22,["Teoria da Constituição","Classificação das Constituições","Aplicabilidade das Normas Constitucionais","Princípios Fundamentais","Remédios Constitucionais","Direitos Sociais","Nacionalidade","Direitos Políticos","Organização do Estado","Repartição de Competências","Defesa do Estado","Poder Executivo","Poder Legislativo","Processo Legislativo","Poder Judiciário","Funções Essenciais à Justiça","CNJ","CNMP","Crimes cometidos por Chefes do Executivo","Controle de Constitucionalidade"]],
@@ -110,17 +182,59 @@ document.getElementById("videoForm").addEventListener("submit",e=>{e.preventDefa
 document.getElementById("videoList").addEventListener("click",e=>{const i=e.target.dataset.remove;if(i!==undefined){const v=getVideos();v.splice(Number(i),1);localStorage.setItem(storeKey,JSON.stringify(v));renderVideos()}});
 renderVideos();
 
-// ACESSO PUBLICO: o site e a sala de estudos abrem sem conta.
-const authGate = document.getElementById("authGate");
-if (authGate) authGate.remove();
 
-const appShell = document.querySelector(".shell");
-if (appShell) appShell.style.display = "grid";
+function openPage(id){navButtons.forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));const b=navButtons.find(x=>x.dataset.page===id);document.getElementById('pageTitle').textContent=b?b.textContent.replace(/^[^\p{L}\p{N}]+/u,'').trim():'Mapas mentais'}
+const mapSearch=document.getElementById('mapSearch');
+if(mapSearch) mapSearch.addEventListener('input',()=>{const q=mapSearch.value.toLowerCase().trim();document.querySelectorAll('.mapitem').forEach(el=>el.hidden=!el.dataset.search.includes(q));});
 
-const logoutButton = document.getElementById("logoutBtn");
-if (logoutButton) logoutButton.remove();
+// MODO DE ACESSO PÚBLICO — sem cadastro ou senha.
+document.querySelector(".shell").style.display = "grid";
 
-const profile = document.querySelector(".profile");
-if (profile) profile.textContent = "Acesso público · PCPE CEBRASPE";
+// Os 59 mapas foram convertidos para uma árvore interativa que abre no próprio site.
+async function loadMapData(){
+  const encoded = window.MAPS_DATA_GZIP;
+  if (!encoded || !window.DecompressionStream) throw new Error("Seu navegador não oferece suporte à visualização dos mapas. Atualize o navegador.");
+  const binary = atob(encoded);
+  const bytes = new Uint8Array(binary.length);
+  for (let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(stream).text());
+}
+const mapsReady = loadMapData();
+const mapViewer = document.getElementById("mapViewer");
+const mapTree = document.getElementById("mapTree");
+function renderMapNode(node, depth=0){
+  const title = esc(node.title || "(sem título)");
+  const note = node.note ? `<p class="map-note">${esc(node.note)}</p>` : "";
+  const children = Array.isArray(node.children) ? node.children : [];
+  if (!children.length) return `<li class="map-leaf"><span>${title}</span>${note}</li>`;
+  return `<li><details ${depth < 1 ? "open" : ""}><summary>${title}</summary>${note}<ul>${children.map(child=>renderMapNode(child,depth+1)).join("")}</ul></details></li>`;
+}
+async function openMindMap(filename){
+  mapViewer.classList.add("open"); mapViewer.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
+  document.getElementById("mapViewerTitle").textContent=filename.replace(/\.xmind$/i,"");
+  mapTree.innerHTML='<div class="empty">Carregando mapa...</div>';
+  try {
+    const allMaps=await mapsReady;
+    const map=allMaps.find(item=>item.file===filename);
+    if(!map) throw new Error("Este mapa não foi encontrado no conjunto de dados.");
+    mapTree.innerHTML=`<div class="map-root">${esc(map.root.title)}</div><ul>${(map.root.children||[]).map(child=>renderMapNode(child,0)).join("")}</ul>`;
+  } catch(err) { mapTree.innerHTML=`<div class="map-error">Não foi possível abrir o mapa: ${esc(err.message)}</div>`; }
+}
+function closeMindMap(){mapViewer.classList.remove("open");mapViewer.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+document.querySelectorAll("#mapas .mapitem a[data-map-file]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();openMindMap(link.dataset.mapFile);}));
+document.getElementById("closeMapViewer").addEventListener("click",closeMindMap);
+mapViewer.addEventListener("click",event=>{if(event.target===mapViewer)closeMindMap();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&mapViewer.classList.contains("open"))closeMindMap();});
+
 </script>
-</body></html>
+<div aria-hidden="true" class="map-viewer" id="mapViewer">
+<div aria-labelledby="mapViewerTitle" aria-modal="true" class="map-viewer-panel" role="dialog">
+<div class="map-viewer-head">
+<div><div class="eyebrow">Mapa mental</div><h2 id="mapViewerTitle">Carregando mapa...</h2></div>
+<button aria-label="Fechar mapa" class="map-viewer-close" id="closeMapViewer" type="button">×</button>
+</div>
+<p class="map-viewer-hint">Abra e feche os ramos para explorar os conceitos e suas subdivisões.</p>
+<div class="map-tree" id="mapTree"><div class="empty">Carregando conteúdo do mapa...</div></div>
+</div>
+</div></body></html>
