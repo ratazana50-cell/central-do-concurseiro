@@ -257,7 +257,7 @@ mapsReady.then(allMaps => {
       article.dataset.search = (discipline + " " + item.file).toLowerCase();
       const info = document.createElement("div");
       const name = document.createElement("b");
-      name.textContent = item.file.replace(/\\.xmind$/i, "");
+      name.textContent = item.file.slice(0, -6);
       const small = document.createElement("small");
       small.textContent = discipline + " · Mapa mental interativo";
       info.append(name, small);
