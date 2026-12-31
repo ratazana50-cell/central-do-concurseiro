@@ -58,7 +58,7 @@ form{display:grid;gap:10px;max-width:560px}label{font-size:13px;color:var(--mute
 <article class="card"><div class="icon">📊</div><h3>Desempenho</h3><p>Área preparada para acompanhar sua evolução.</p></article>
 </div>
 <div class="stats">
-<article class="card stat"><strong>4</strong><span>Disciplinas cadastradas</span></article>
+<article class="card stat"><strong>11</strong><span>Disciplinas cadastradas</span></article>
 <article class="card stat"><strong id="mapCountStat">—</strong><span>Mapas mentais disponíveis</span></article>
 <article class="card stat"><strong>0</strong><span>Videoaulas cadastradas</span></article>
 <article class="card stat"><strong>—</strong><span>Desempenho registrado</span></article>
@@ -189,10 +189,17 @@ const subjects=[
 ["Direito Administrativo",17,["Estado, Governo e Administração Pública","Desconcentração e Descentralização","Entidades da Administração Indireta","Atos Administrativos","Poderes da Administração","Responsabilidade Civil do Estado","Agentes Públicos","Controle da Administração","Improbidade Administrativa","Órgãos Públicos","Delegação do Poder de Polícia","Estatuto dos Policiais Militares da Bahia"]],
 ["Direito Constitucional",22,["Teoria da Constituição","Classificação das Constituições","Aplicabilidade das Normas Constitucionais","Princípios Fundamentais","Remédios Constitucionais","Direitos Sociais","Nacionalidade","Direitos Políticos","Organização do Estado","Repartição de Competências","Defesa do Estado","Poder Executivo","Poder Legislativo","Processo Legislativo","Poder Judiciário","Funções Essenciais à Justiça","CNJ","CNMP","Crimes cometidos por Chefes do Executivo","Controle de Constitucionalidade"]],
 ["Direito Penal",16,["Aplicação da Lei Penal","Crimes contra a Pessoa","Crimes contra o Patrimônio","Tipicidade","Ilicitude","Culpabilidade","Crimes contra a Dignidade Sexual","Erro","Concurso de Pessoas","Concurso de Crimes","Crimes contra a Administração da Justiça","Desistência Voluntária e Arrependimento","Crimes contra a Fé Pública","Crimes contra a Administração Pública"]],
-["Direito Processual Penal",7,["Princípios Processuais Penais","Sistemas Processuais Penais","Aplicação da Lei Processual Penal","Inquérito Policial","Ação Penal","Provas — Teoria Geral","Provas em Espécie"]]
+["Direito Processual Penal",7,["Princípios Processuais Penais","Sistemas Processuais Penais","Aplicação da Lei Processual Penal","Inquérito Policial","Ação Penal","Provas — Teoria Geral","Provas em Espécie"]],
+["Português",0,[]],
+["Informática",0,[]],
+["Raciocínio Lógico",0,[]],
+["Contabilidade Geral",2,["Balanço Patrimonial","Conceitos de Contabilidade"]],
+["Estatística",0,[]],
+["Legislação Estadual",0,["Constituição do Estado de Pernambuco — Segurança Pública (arts. 101 a 105)"]],
+["Atualidades — Discursiva",0,[]]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderSubjects(target,filter=""){document.getElementById(target).innerHTML=subjects.filter(s=>(s[0]+" "+s[2].join(" ")).toLowerCase().includes(filter.toLowerCase())).map(s=>`<article class="card subject"><div><b>${esc(s[0])}</b><small>${s[2].length} tópicos organizados · ${s[1]} arquivos recebidos</small><div class="muted" style="font-size:12px;margin-top:8px">${s[2].map(esc).join(" · ")}</div></div><span class="pill">Cadastrada</span></article>`).join("")}
+function renderSubjects(target,filter=""){document.getElementById(target).innerHTML=subjects.filter(s=>(s[0]+" "+s[2].join(" ")).toLowerCase().includes(filter.toLowerCase())).map(s=>`<article class="card subject"><div><b>${esc(s[0])}</b><small>${s[2].length?s[2].length+" tópicos organizados · ":"Disciplina PCPE · "}${s[1]} mapas vinculados</small><div class="muted" style="font-size:12px;margin-top:8px">${s[2].length?s[2].map(esc).join(" · "):"Disciplina cadastrada. Adicione os tópicos do conteúdo programático e vincule seus materiais."}</div></div><span class="pill">Cadastrada</span></article>`).join("")}
 renderSubjects("homeSubjects");renderSubjects("subjectList");
 document.getElementById("subjectSearch").addEventListener("input",e=>renderSubjects("subjectList",e.target.value));
 const navButtons=[...document.querySelectorAll("nav button")];
