@@ -44,13 +44,13 @@ form{display:grid;gap:10px;max-width:560px}label{font-size:13px;color:var(--mute
 <button data-page="pcpe">🎯 Projeto PCPE</button>
 <button data-page="desempenho">▥ Desempenho</button>
 </nav>
-<p class="note">Protótipo inicial · versão 0.1</p>
+<p class="note">Central do Concurseiro · versão pública</p>
 </aside>
 <main>
 <header class="top"><div><div class="eyebrow">Área de estudos</div><h1 id="pageTitle">Visão geral</h1><div class="muted">Organize seus materiais e acompanhe sua preparação.</div></div><div style="display:flex;align-items:center;gap:8px"><div class="profile">PCPE · CEBRASPE</div></div></header>
 <section class="page active" id="inicio">
 <div class="grid">
-<article class="card" onclick="openPage('mapas')" role="button" tabindex="0"><div class="icon">🧠</div><h3>Mapas mentais</h3><p>59 arquivos XMind organizados por disciplina.</p></article>
+<article class="card" onclick="openPage('mapas')" role="button" tabindex="0"><div class="icon">🧠</div><h3>Mapas mentais</h3><p><span id="mapCountCard">Carregando mapas...</span> arquivos XMind organizados por disciplina.</p></article>
 <article class="card"><div class="icon">▶️</div><h3>Videoaulas</h3><p>Cadastre links e acompanhe aulas assistidas.</p></article>
 <article class="card"><div class="icon">✓</div><h3>Questões</h3><p>Acesso rápido ao banco de questões.</p></article>
 <article class="card"><div class="icon">📄</div><h3>Resumos</h3><p>Revisões rápidas e materiais de apoio.</p></article>
@@ -59,7 +59,7 @@ form{display:grid;gap:10px;max-width:560px}label{font-size:13px;color:var(--mute
 </div>
 <div class="stats">
 <article class="card stat"><strong>4</strong><span>Disciplinas cadastradas</span></article>
-<article class="card stat"><strong>59</strong><span>Mapas mentais disponíveis</span></article>
+<article class="card stat"><strong id="mapCountStat">—</strong><span>Mapas mentais disponíveis</span></article>
 <article class="card stat"><strong>0</strong><span>Videoaulas cadastradas</span></article>
 <article class="card stat"><strong>—</strong><span>Desempenho registrado</span></article>
 </div>
@@ -72,7 +72,7 @@ form{display:grid;gap:10px;max-width:560px}label{font-size:13px;color:var(--mute
 </section>
 <section class="page" id="disciplinas"><div class="toolbar"><input id="subjectSearch" placeholder="Buscar disciplina ou assunto..."/></div><div class="subjects" id="subjectList"></div></section>
 <section class="page" id="mapas">
-<div class="toolbar"><input id="mapSearch" placeholder="Buscar mapa mental ou assunto..."/><span class="muted" style="align-self:center">83 mapas disponíveis · visualização interativa</span></div>
+<div class="toolbar"><input id="mapSearch" placeholder="Buscar mapa mental ou assunto..."/><span class="muted" id="mapCountToolbar" style="align-self:center">Carregando mapas...</span></div>
 <p class="note">Selecione “Visualizar mapa” para abrir o conteúdo interativo. Os mapas estão separados por disciplina.</p>
 <div class="section"><h2>Direito Administrativo <span class="muted">(14)</span></h2><div class="list">
 <article class="rowitem mapitem" data-search="direito administrativo 0.1 estado,governo e adm pública"><div><b>0.1 ESTADO,GOVERNO E ADM PÚBLICA</b><small>Direito Administrativo · Arquivo XMind</small></div><a class="primary" data-map-file="0.1 ESTADO,GOVERNO E ADM PÚBLICA.xmind" href="#map-viewer">Visualizar mapa ↗</a></article>
@@ -234,6 +234,10 @@ mapsReady.then(allMaps => {
   const section = document.getElementById("mapas");
   const known = new Set([...section.querySelectorAll("a[data-map-file]")].map(a => a.dataset.mapFile));
   const extras = allMaps.filter(item => !known.has(item.file));
+  const total = allMaps.length;
+  document.getElementById("mapCountCard").textContent = total;
+  document.getElementById("mapCountStat").textContent = total;
+  document.getElementById("mapCountToolbar").textContent = total + " mapas disponíveis · visualização interativa";
   const groups = new Map();
   extras.forEach(item => {
     const discipline = item.discipline || "Outros";
@@ -273,7 +277,14 @@ mapsReady.then(allMaps => {
     block.append(heading, list);
     section.appendChild(block);
   }
-}).catch(err => console.error("Falha ao carregar mapas adicionais:", err));
+}).catch(err => {
+  console.error("Falha ao carregar mapas adicionais:", err);
+  const msg = "Não foi possível carregar os mapas: " + (err && err.message ? err.message : "erro desconhecido");
+  ["mapCountCard","mapCountToolbar"].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=msg; });
+  const stat=document.getElementById("mapCountStat"); if(stat) stat.textContent="!";
+  const section=document.getElementById("mapas");
+  if(section){ const alert=document.createElement("div"); alert.className="empty"; alert.textContent=msg; section.appendChild(alert); }
+});
 const mapViewer = document.getElementById("mapViewer");
 const mapTree = document.getElementById("mapTree");
 function renderMapNode(node, depth=0){
