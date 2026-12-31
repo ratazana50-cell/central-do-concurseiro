@@ -1,0 +1,20 @@
+CENTRAL DO CONCURSEIRO — protótipo v0.3 com botão Google
+
+O que mudou:
+- Botão “Continuar com Google” na tela inicial.
+- Código preparado para Supabase Auth com Google OAuth.
+- O botão só inicia a autenticação quando URL e chave pública do Supabase forem configuradas.
+
+Para ativar de verdade:
+1. Criar um projeto no Supabase.
+2. No Supabase, abrir Authentication > Providers > Google e habilitar Google.
+3. Criar credenciais OAuth do tipo Web application no Google Cloud / Google Auth Platform.
+4. Cadastrar no Google o callback URI exibido na configuração do provedor Google do Supabase.
+5. Colocar Client ID e Client Secret no painel do Supabase (não no HTML).
+6. Em Authentication > URL Configuration, cadastrar a URL do site como Site URL e Redirect URL permitida.
+7. No index.html, preencher SUPABASE_URL e SUPABASE_ANON_KEY com a URL e a chave pública do projeto.
+8. Publicar o site em hospedagem HTTPS e incluir essa URL nas origens autorizadas do OAuth.
+
+IMPORTANTE: a autenticação ainda não está ativa até concluir esses passos. Nunca coloque a chave service_role ou qualquer segredo privado no HTML. Não use senha real no formulário demonstrativo.
+
+Documentação oficial: https://supabase.com/docs/guides/auth/social-sign-in/auth-google

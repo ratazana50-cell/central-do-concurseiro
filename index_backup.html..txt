@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central do Concurseiro</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#19263b;--text:#edf3fc;--muted:#9eacc1;--line:#26364e;--accent:#75a7ff;--green:#6dd6aa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:#0e192a;border-right:1px solid var(--line);padding:24px 16px}.brand{font-size:19px;font-weight:800;letter-spacing:.3px;margin:0 8px 5px}.tag{color:var(--muted);font-size:12px;margin:0 8px 25px}
+nav{display:grid;gap:6px}nav button{border:0;background:transparent;color:var(--muted);text-align:left;padding:11px 12px;border-radius:10px}nav button.active,nav button:hover{background:var(--panel2);color:var(--text)}
+main{padding:30px;max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.eyebrow{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}h1{font-size:30px;margin:4px 0}h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted)}.profile{border:1px solid var(--line);padding:9px 13px;border-radius:30px;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.card h3{margin:8px 0 3px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}.icon{font-size:23px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 28px}.stat strong{font-size:25px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.section{margin-top:28px}.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.subject{display:flex;align-items:center;justify-content:space-between;gap:12px}.subject b{display:block}.subject small{color:var(--muted)}.pill{font-size:11px;border:1px solid #315b50;color:var(--green);padding:4px 8px;border-radius:20px;white-space:nowrap}
+.quick{display:flex;align-items:center;justify-content:space-between;gap:12px}.quick a,.primary{background:#254a7c;color:white;text-decoration:none;border:0;padding:9px 13px;border-radius:9px;font-weight:650;font-size:13px}.quick a:hover,.primary:hover{background:#3264a4}
+.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.toolbar input,.toolbar select,.field{background:#0d1727;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:9px}.toolbar input{min-width:230px}.list{display:grid;gap:10px}.rowitem{background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}.rowitem small{display:block;color:var(--muted)}.empty{color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:12px}
+form{display:grid;gap:10px;max-width:560px}label{font-size:13px;color:var(--muted)}.field{width:100%}.note{font-size:12px;color:var(--muted);margin-top:15px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:14px}nav{display:flex;overflow:auto}nav button{white-space:nowrap}main{padding:20px}.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid,.subjects{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}h1{font-size:25px}.quick{align-items:flex-start;flex-direction:column}}
+
+.auth-wrap{position:fixed;inset:0;z-index:20;background:linear-gradient(135deg,#08111f,#132640);display:grid;place-items:center;padding:20px}
+.auth-card{width:min(100%,430px);background:#121d30;border:1px solid #2a3d59;border-radius:20px;padding:28px;box-shadow:0 25px 80px #0008}
+.auth-brand{font-weight:850;font-size:22px;line-height:1.2;margin-bottom:8px}.auth-sub{color:#9eacc1;font-size:13px;margin-bottom:22px}
+.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#202124;border:1px solid #dadce0;border-radius:9px;padding:12px;font-weight:650;cursor:pointer;margin:8px 0 14px}.google-btn:hover{background:#f5f7fa}.auth-divider{display:flex;align-items:center;gap:10px;color:#8291a8;font-size:11px;margin:2px 0 10px}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#2a3d59;flex:1}.google-mark{font-weight:900;font-size:17px;color:#4285f4}
+.auth-tabs{display:flex;gap:7px;margin-bottom:18px}.auth-tabs button{flex:1;background:#19263b;color:#aebbd0;border:1px solid #2a3d59;border-radius:9px;padding:9px 5px;font-size:12px}.auth-tabs button.active{background:#254a7c;color:white}
+.auth-form{display:grid;gap:12px}.auth-form input{width:100%;background:#0d1727;border:1px solid #2a3d59;color:#edf3fc;padding:12px;border-radius:9px}.auth-form label{display:grid;gap:6px}
+.auth-message{font-size:12px;color:#f4c879;margin-top:12px}.auth-foot{font-size:11px;color:#9eacc1;margin-top:18px}
+.auth-logout{background:transparent;color:#aebbd0;border:1px solid #2a3d59;padding:8px 11px;border-radius:9px}
+@media(max-width:600px){.auth-card{padding:22px}}
+
+</style>
+</head>
+<body>
+
+<div class="auth-wrap" id="authGate">
+  <div class="auth-card">
+    <div class="auth-brand">📚 CENTRAL DO CONCURSEIRO</div>
+    <div class="auth-sub">Acesse seu ambiente de preparação.</div>
+    <button class="google-btn" id="googleSignIn" type="button"><span class="google-mark">G</span> Continuar com Google</button>
+    <div class="auth-divider">ou use e-mail</div>
+    <div class="auth-tabs">
+      <button class="active" type="button" data-auth="login">Entrar</button>
+      <button type="button" data-auth="signup">Criar conta</button>
+      <button type="button" data-auth="reset">Recuperar</button>
+    </div>
+    <form class="auth-form" id="authForm">
+      <label id="authNameWrap" style="display:none">Nome
+        <input id="authName" autocomplete="name" placeholder="Seu nome">
+      </label>
+      <label>E-mail
+        <input id="authEmail" type="email" autocomplete="email" required placeholder="seuemail@exemplo.com">
+      </label>
+      <label id="authPasswordWrap">Senha
+        <input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Mínimo de 8 caracteres">
+      </label>
+      <button class="primary" id="authSubmit" type="submit">Entrar</button>
+    </form>
+    <div class="auth-message" id="authMessage">O botão Google será ativado após conectar o projeto Supabase e configurar o provedor Google OAuth.</div>
+    <div class="auth-foot">A autenticação Google ainda depende das credenciais do projeto. Não compartilhe Client Secret em conversas ou no código público.</div>
+  </div>
+</div>
+
+<div class="shell">
+<aside>
+  <div class="brand">📚 CENTRAL DO<br>CONCURSEIRO</div>
+  <p class="tag">Seu espaço de preparação</p>
+  <nav id="nav">
+    <button class="active" data-page="inicio">⌂ Visão geral</button>
+    <button data-page="disciplinas">▤ Disciplinas</button>
+    <button data-page="videoaulas">▶ Videoaulas</button>
+    <button data-page="questoes">✓ Questões</button>
+    <button data-page="resumos">▧ Resumos</button>
+    <button data-page="erros">✎ Caderno de erros</button>
+    <button data-page="cronograma">▦ Cronograma</button>
+    <button data-page="desempenho">▥ Desempenho</button>
+  </nav>
+  <p class="note">Protótipo inicial · versão 0.1</p>
+</aside>
+<main>
+<header class="top"><div><div class="eyebrow">Área de estudos</div><h1 id="pageTitle">Visão geral</h1><div class="muted">Organize seus materiais e acompanhe sua preparação.</div></div><div style="display:flex;align-items:center;gap:8px"><div class="profile">PCPE · CEBRASPE</div><button class="auth-logout" id="logoutBtn" type="button">Sair</button></div></header>
+
+<section class="page active" id="inicio">
+  <div class="grid">
+    <article class="card"><div class="icon">🧠</div><h3>Mapas mentais</h3><p>Materiais separados por disciplina e assunto.</p></article>
+    <article class="card"><div class="icon">▶️</div><h3>Videoaulas</h3><p>Cadastre links e acompanhe aulas assistidas.</p></article>
+    <article class="card"><div class="icon">✓</div><h3>Questões</h3><p>Acesso rápido ao banco de questões.</p></article>
+    <article class="card"><div class="icon">📄</div><h3>Resumos</h3><p>Revisões rápidas e materiais de apoio.</p></article>
+    <article class="card"><div class="icon">✍️</div><h3>Caderno de erros</h3><p>Registre pontos que precisam de reforço.</p></article>
+    <article class="card"><div class="icon">📊</div><h3>Desempenho</h3><p>Área preparada para acompanhar sua evolução.</p></article>
+  </div>
+  <div class="stats">
+    <article class="card stat"><strong>4</strong><span>Disciplinas cadastradas</span></article>
+    <article class="card stat"><strong>62</strong><span>Mapas/arquivos recebidos até agora</span></article>
+    <article class="card stat"><strong>0</strong><span>Videoaulas cadastradas</span></article>
+    <article class="card stat"><strong>—</strong><span>Desempenho registrado</span></article>
+  </div>
+  <div class="section"><h2>Acessos rápidos</h2><div class="grid">
+    <article class="card quick"><div><div class="icon">📝</div><h3>Tec Concursos</h3><p>Banco de questões</p></div><a href="https://www.tecconcursos.com.br/" target="_blank" rel="noopener">Abrir ↗</a></article>
+    <article class="card quick"><div><div class="icon">▶️</div><h3>YouTube</h3><p>Videoaulas e revisões</p></div><a href="https://www.youtube.com/" target="_blank" rel="noopener">Abrir ↗</a></article>
+    <article class="card quick"><div><div class="icon">✦</div><h3>ChatGPT</h3><p>Assistente de estudos</p></div><a href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ↗</a></article>
+  </div></div>
+  <div class="section"><h2>Disciplinas</h2><div class="subjects" id="homeSubjects"></div></div>
+</section>
+
+<section class="page" id="disciplinas"><div class="toolbar"><input id="subjectSearch" placeholder="Buscar disciplina ou assunto..."></div><div class="subjects" id="subjectList"></div></section>
+
+<section class="page" id="videoaulas">
+  <div class="card" style="margin-bottom:16px"><h2>Adicionar videoaula</h2><form id="videoForm">
+    <div><label for="videoTitle">Título da aula</label><input class="field" id="videoTitle" required placeholder="Ex.: Poder Legislativo — aula 01"></div>
+    <div><label for="videoSubject">Disciplina</label><select class="field" id="videoSubject"></select></div>
+    <div><label for="videoTopic">Assunto</label><input class="field" id="videoTopic" placeholder="Ex.: Processo legislativo"></div>
+    <div><label for="videoUrl">Link do YouTube</label><input class="field" id="videoUrl" type="url" required placeholder="https://www.youtube.com/watch?v=..."></div>
+    <button class="primary" type="submit">Salvar videoaula neste navegador</button>
+  </form><p class="note">Nesta versão inicial, os vídeos ficam salvos neste navegador. A sincronização entre aparelhos será adicionada na etapa de banco de dados e login.</p></div>
+  <h2>Minha biblioteca</h2><div class="list" id="videoList"><div class="empty">Nenhuma videoaula cadastrada ainda. Adicione o primeiro link acima.</div></div>
+</section>
+
+<section class="page" id="questoes"><div class="grid">
+  <article class="card quick"><div><h3>Tec Concursos</h3><p>Abra o banco de questões para treinar.</p></div><a href="https://www.tecconcursos.com.br/" target="_blank" rel="noopener">Acessar ↗</a></article>
+  <article class="card quick"><div><h3>Assistente IA</h3><p>Peça explicações e questões comentadas.</p></div><a href="https://chatgpt.com/" target="_blank" rel="noopener">Acessar ↗</a></article>
+</div><p class="note">A integração com questões e correção automática será desenvolvida em uma próxima etapa.</p></section>
+<section class="page" id="resumos"><div class="empty">Área preparada para receber seus resumos. Quando você enviar os arquivos, vamos organizá-los por disciplina e assunto.</div></section>
+<section class="page" id="erros"><div class="empty">Seu caderno de erros será montado aqui, com assunto, questão, motivo do erro e data de revisão.</div></section>
+<section class="page" id="cronograma"><div class="empty">Área reservada para seu cronograma. Vamos preencher quando você enviar sua rotina de estudos.</div></section>
+<section class="page" id="desempenho"><div class="empty">Os indicadores de desempenho serão habilitados quando começarmos a registrar questões, acertos e revisões.</div></section>
+</main></div>
+<script>
+const subjects=[
+["Direito Administrativo",17,["Estado, Governo e Administração Pública","Desconcentração e Descentralização","Entidades da Administração Indireta","Atos Administrativos","Poderes da Administração","Responsabilidade Civil do Estado","Agentes Públicos","Controle da Administração","Improbidade Administrativa","Órgãos Públicos","Delegação do Poder de Polícia","Estatuto dos Policiais Militares da Bahia"]],
+["Direito Constitucional",22,["Teoria da Constituição","Classificação das Constituições","Aplicabilidade das Normas Constitucionais","Princípios Fundamentais","Remédios Constitucionais","Direitos Sociais","Nacionalidade","Direitos Políticos","Organização do Estado","Repartição de Competências","Defesa do Estado","Poder Executivo","Poder Legislativo","Processo Legislativo","Poder Judiciário","Funções Essenciais à Justiça","CNJ","CNMP","Crimes cometidos por Chefes do Executivo","Controle de Constitucionalidade"]],
+["Direito Penal",16,["Aplicação da Lei Penal","Crimes contra a Pessoa","Crimes contra o Patrimônio","Tipicidade","Ilicitude","Culpabilidade","Crimes contra a Dignidade Sexual","Erro","Concurso de Pessoas","Concurso de Crimes","Crimes contra a Administração da Justiça","Desistência Voluntária e Arrependimento","Crimes contra a Fé Pública","Crimes contra a Administração Pública"]],
+["Direito Processual Penal",7,["Princípios Processuais Penais","Sistemas Processuais Penais","Aplicação da Lei Processual Penal","Inquérito Policial","Ação Penal","Provas — Teoria Geral","Provas em Espécie"]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderSubjects(target,filter=""){document.getElementById(target).innerHTML=subjects.filter(s=>(s[0]+" "+s[2].join(" ")).toLowerCase().includes(filter.toLowerCase())).map(s=>`<article class="card subject"><div><b>${esc(s[0])}</b><small>${s[2].length} tópicos organizados · ${s[1]} arquivos recebidos</small><div class="muted" style="font-size:12px;margin-top:8px">${s[2].map(esc).join(" · ")}</div></div><span class="pill">Cadastrada</span></article>`).join("")}
+renderSubjects("homeSubjects");renderSubjects("subjectList");
+document.getElementById("subjectSearch").addEventListener("input",e=>renderSubjects("subjectList",e.target.value));
+const navButtons=[...document.querySelectorAll("nav button")];
+navButtons.forEach(b=>b.addEventListener("click",()=>{navButtons.forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===b.dataset.page));document.getElementById("pageTitle").textContent=b.textContent.replace(/^[^\p{L}\p{N}]+/u,"").trim()}));
+document.getElementById("videoSubject").innerHTML=subjects.map(s=>`<option>${esc(s[0])}</option>`).join("");
+const storeKey="central-concurseiro-videos-v1";
+function getVideos(){try{return JSON.parse(localStorage.getItem(storeKey)||"[]")}catch{return []}}
+function renderVideos(){const list=document.getElementById("videoList"),videos=getVideos();list.innerHTML=videos.length?videos.map((v,i)=>`<article class="rowitem"><div><b>${esc(v.title)}</b><small>${esc(v.subject)} · ${esc(v.topic||"Sem assunto")}</small></div><div style="display:flex;gap:8px;align-items:center"><a class="primary" href="${esc(v.url)}" target="_blank" rel="noopener">Assistir ↗</a><button class="field" data-remove="${i}" aria-label="Excluir">Excluir</button></div></article>`).join(""):'<div class="empty">Nenhuma videoaula cadastrada ainda. Adicione o primeiro link acima.</div>'}
+document.getElementById("videoForm").addEventListener("submit",e=>{e.preventDefault();const url=document.getElementById("videoUrl").value.trim();if(!/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(url)){alert("Insira um link válido do YouTube começando com https://");return}const videos=getVideos();videos.unshift({title:document.getElementById("videoTitle").value.trim(),subject:document.getElementById("videoSubject").value,topic:document.getElementById("videoTopic").value.trim(),url});localStorage.setItem(storeKey,JSON.stringify(videos));e.target.reset();renderVideos()});
+document.getElementById("videoList").addEventListener("click",e=>{const i=e.target.dataset.remove;if(i!==undefined){const v=getVideos();v.splice(Number(i),1);localStorage.setItem(storeKey,JSON.stringify(v));renderVideos()}});
+renderVideos();
+
+// Autenticação Google via Supabase: preencha as duas configurações públicas do projeto.
+// A chave anon/publishable pode ficar no cliente; NUNCA coloque service_role/secret aqui.
+const SUPABASE_URL = "https://wgrerxhtkexxjbectnaw.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_4QyNPs_AbAv5FO4d9S5E1A_hTKUaMC4";
+let supabaseClient = null;
+let authMode="login";
+const authGate=document.getElementById("authGate");
+const authMessage=document.getElementById("authMessage");
+function setAuthMode(mode){
+  authMode=mode;
+  document.querySelectorAll("[data-auth]").forEach(b=>b.classList.toggle("active",b.dataset.auth===mode));
+  document.getElementById("authNameWrap").style.display=mode==="signup"?"grid":"none";
+  document.getElementById("authPasswordWrap").style.display=mode==="reset"?"none":"grid";
+  document.getElementById("authPassword").required=mode!=="reset";
+  document.getElementById("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";
+  document.getElementById("authSubmit").textContent=mode==="login"?"Entrar":mode==="signup"?"Criar conta":"Enviar recuperação";
+  authMessage.textContent=mode==="reset"?"A recuperação será enviada por e-mail quando o serviço de autenticação for conectado.":"Prévia da tela de acesso. A autenticação ainda precisa ser conectada ao serviço seguro.";
+}
+document.querySelectorAll("[data-auth]").forEach(b=>b.addEventListener("click",()=>setAuthMode(b.dataset.auth)));
+document.getElementById("googleSignIn").addEventListener("click", async ()=>{
+  if(!window.supabase || SUPABASE_URL.startsWith("COLOQUE_") || SUPABASE_ANON_KEY.startsWith("COLOQUE_")){
+    authMessage.textContent="Para ativar: precisamos da URL do projeto Supabase e da chave pública (anon/publishable), além de habilitar Google em Authentication > Providers.";
+    return;
+  }
+  try {
+    if(!supabaseClient) supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    const {error}=await supabaseClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin}});
+    if(error) throw error;
+  } catch(err) { authMessage.textContent="Não foi possível iniciar o acesso Google: "+(err.message||"verifique a configuração OAuth"); }
+});
+document.getElementById("authForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  authMessage.textContent="Tela pronta, mas autenticação real ainda não está ativada. Não há conta criada nem senha armazenada.";
+});
+document.getElementById("logoutBtn").addEventListener("click",()=>{
+  authGate.style.display="grid";
+  authMessage.textContent="Prévia da tela de acesso. A autenticação ainda precisa ser conectada ao serviço seguro.";
+});
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</body></html>
