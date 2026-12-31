@@ -152,10 +152,12 @@ form{display:grid;gap:10px;max-width:560px}label{font-size:13px;color:var(--mute
 </form><p class="note">Nesta versão inicial, os vídeos ficam salvos neste navegador. A sincronização entre aparelhos será adicionada na etapa de banco de dados e login.</p></div>
 <h2>Minha biblioteca</h2><div class="list" id="videoList"><div class="empty">Nenhuma videoaula cadastrada ainda. Adicione o primeiro link acima.</div></div>
 </section>
-<section class="page" id="questoes"><div class="grid">
-<article class="card quick"><div><h3>Tec Concursos</h3><p>Abra o banco de questões para treinar.</p></div><a href="https://www.tecconcursos.com.br/" rel="noopener" target="_blank">Acessar ↗</a></article>
-<article class="card quick"><div><h3>Assistente IA</h3><p>Peça explicações e questões comentadas.</p></div><a href="https://chatgpt.com/" rel="noopener" target="_blank">Acessar ↗</a></article>
-</div><p class="note">A integração com questões e correção automática será desenvolvida em uma próxima etapa.</p></section>
+<section class="page" id="questoes">
+<div class="section"><div class="toolbar"><div><h2>Banco de questões · PCPE Agente</h2><p class="muted">CEBRASPE · Certo ou Errado · nível difícil</p></div><div class="pill" id="qbProgress">0 respondidas</div></div>
+<div id="qbHome"><p>Escolha uma disciplina para ver os assuntos disponíveis.</p><div class="grid" id="qbDisciplines"></div></div>
+<div id="qbTopics" hidden><button class="field" id="qbBackDisc">← Disciplinas</button><h2 id="qbSubjectTitle"></h2><p class="muted">Escolha um assunto para iniciar o treino.</p><div class="grid" id="qbTopicList"></div></div>
+<div id="qbQuiz" hidden><button class="field" id="qbBackTopics">← Assuntos</button><div class="toolbar"><div><p class="muted" id="qbQuizMeta"></p><h2 id="qbQuestionCount"></h2></div><span class="pill" id="qbScore">0/0</span></div><article class="card" style="margin:16px 0"><p id="qbStatement" style="font-size:1.12rem;line-height:1.7"></p><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px"><button class="primary" id="qbTrue">CERTO</button><button class="primary" id="qbFalse">ERRADO</button></div><div id="qbFeedback" hidden style="margin-top:18px"><h3 id="qbVerdict"></h3><p id="qbExplanation"></p><p class="muted" id="qbBasis"></p><button class="primary" id="qbNext">Próxima questão →</button></div></article></div>
+<p class="note">O progresso fica salvo neste navegador. O gabarito só aparece depois da sua resposta.</p></div></section>
 <section class="page" id="resumos">
 <div class="toolbar"><input id="summarySearch" type="search" placeholder="Buscar resumo ou assunto..."/><span class="muted" style="align-self:center">Biblioteca PCPE · CEBRASPE</span></div>
 <div class="grid" id="summaryGrid">
@@ -199,7 +201,8 @@ form{display:grid;gap:10px;max-width:560px}label{font-size:13px;color:var(--mute
 <section class="page" id="desempenho"><div class="empty">Os indicadores de desempenho serão habilitados quando começarmos a registrar questões, acertos e revisões.</div></section>
 </main></div>
 
-<script src="./maps-data.js"></script><script src="./maps-extra.js"></script><script>
+<script src="./maps-data.js"></script><script src="./maps-extra.js"></script><script src="./question-bank.js"></script>
+<script>
 const subjects=[
 ["Direito Administrativo",17,["Estado, Governo e Administração Pública","Desconcentração e Descentralização","Entidades da Administração Indireta","Atos Administrativos","Poderes da Administração","Responsabilidade Civil do Estado","Agentes Públicos","Controle da Administração","Improbidade Administrativa","Órgãos Públicos","Delegação do Poder de Polícia","Estatuto dos Policiais Militares da Bahia"]],
 ["Direito Constitucional",22,["Teoria da Constituição","Classificação das Constituições","Aplicabilidade das Normas Constitucionais","Princípios Fundamentais","Remédios Constitucionais","Direitos Sociais","Nacionalidade","Direitos Políticos","Organização do Estado","Repartição de Competências","Defesa do Estado","Poder Executivo","Poder Legislativo","Processo Legislativo","Poder Judiciário","Funções Essenciais à Justiça","CNJ","CNMP","Crimes cometidos por Chefes do Executivo","Controle de Constitucionalidade"]],
