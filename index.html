@@ -184,7 +184,7 @@ form{display:grid;gap:10px;max-width:560px}label{font-size:13px;color:var(--mute
 <section class="page" id="desempenho"><div class="empty">Os indicadores de desempenho serão habilitados quando começarmos a registrar questões, acertos e revisões.</div></section>
 </main></div>
 
-<script src="./maps-data.js"></script><script>
+<script src="./maps-data.js"></script><script src="./maps-extra.js"></script><script>
 const subjects=[
 ["Direito Administrativo",17,["Estado, Governo e Administração Pública","Desconcentração e Descentralização","Entidades da Administração Indireta","Atos Administrativos","Poderes da Administração","Responsabilidade Civil do Estado","Agentes Públicos","Controle da Administração","Improbidade Administrativa","Órgãos Públicos","Delegação do Poder de Polícia","Estatuto dos Policiais Militares da Bahia"]],
 ["Direito Constitucional",22,["Teoria da Constituição","Classificação das Constituições","Aplicabilidade das Normas Constitucionais","Princípios Fundamentais","Remédios Constitucionais","Direitos Sociais","Nacionalidade","Direitos Políticos","Organização do Estado","Repartição de Competências","Defesa do Estado","Poder Executivo","Poder Legislativo","Processo Legislativo","Poder Judiciário","Funções Essenciais à Justiça","CNJ","CNMP","Crimes cometidos por Chefes do Executivo","Controle de Constitucionalidade"]],
@@ -213,15 +213,21 @@ if(mapSearch) mapSearch.addEventListener('input',()=>{const q=mapSearch.value.to
 // MODO DE ACESSO PÚBLICO — sem cadastro ou senha.
 document.querySelector(".shell").style.display = "grid";
 
-// Os 59 mapas foram convertidos para uma árvore interativa que abre no próprio site.
+// Os mapas foram convertidos para uma árvore interativa que abre no próprio site.
 async function loadMapData(){
-  const encoded = window.MAPS_DATA_GZIP;
-  if (!encoded || !window.DecompressionStream) throw new Error("Seu navegador não oferece suporte à visualização dos mapas. Atualize o navegador.");
-  const binary = atob(encoded);
-  const bytes = new Uint8Array(binary.length);
-  for (let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-  return JSON.parse(await new Response(stream).text());
+  if (!window.DecompressionStream) throw new Error("Seu navegador não oferece suporte à visualização dos mapas. Atualize o navegador.");
+  async function decode(encoded){
+    if (!encoded) return [];
+    const binary = atob(encoded);
+    const bytes = new Uint8Array(binary.length);
+    for (let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return JSON.parse(await new Response(stream).text());
+  }
+  const original = await decode(window.MAPS_DATA_GZIP);
+  const additional = await decode(window.MAPS_DATA_EXTRA_GZIP);
+  additional.forEach(map => { if (map.discipline === "Mapas Mentais") map.discipline = "Português"; });
+  return original.concat(additional);
 }
 const mapsReady = loadMapData();
 const mapViewer = document.getElementById("mapViewer");
